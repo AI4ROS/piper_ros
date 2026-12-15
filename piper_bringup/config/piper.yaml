@@ -12,6 +12,7 @@ piper_node:
       config_repo: "rhasspy/piper-voices"
       config_filename: "en/en_US/lessac/low/en_US-lessac-low.onnx.json"
       config_path: ""
+      openjtalk_dict_dir: ""
 
     # Synthesis parameters
     synthesis:

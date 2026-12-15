@@ -83,14 +83,15 @@ ros2 action send_goal /say audio_common_msgs/action/TTS "{'text': 'Hola Mundo de
 
 ### Model Parameters (`model.*`)
 
-| Param                   | Type     | Default                                            | Description                                                                                            |
-| ----------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `model.repo`            | `string` | `"rhasspy/piper-voices"`                           | HuggingFace repository for model download.                                                             |
-| `model.filename`        | `string` | `"en/en_US/lessac/low/en_US-lessac-low.onnx"`      | Filename of the model in the repository.                                                               |
-| `model.path`            | `string` | `""`                                               | Local path to the voice model file. If empty, the model is downloaded from `model.repo`.               |
-| `model.config_repo`     | `string` | `"rhasspy/piper-voices"`                           | HuggingFace repository for the model config download.                                                  |
-| `model.config_filename` | `string` | `"en/en_US/lessac/low/en_US-lessac-low.onnx.json"` | Filename of the model config in the repository.                                                        |
-| `model.config_path`     | `string` | `""`                                               | Local path to the JSON voice config file. If empty, the config is downloaded from `model.config_repo`. |
+| Param                      | Type     | Default                                            | Description                                                                                            |
+| -------------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `model.repo`               | `string` | `"rhasspy/piper-voices"`                           | HuggingFace repository for model download.                                                             |
+| `model.filename`           | `string` | `"en/en_US/lessac/low/en_US-lessac-low.onnx"`      | Filename of the model in the repository.                                                               |
+| `model.path`               | `string` | `""`                                               | Local path to the voice model file. If empty, the model is downloaded from `model.repo`.               |
+| `model.config_repo`        | `string` | `"rhasspy/piper-voices"`                           | HuggingFace repository for the model config download.                                                  |
+| `model.config_filename`    | `string` | `"en/en_US/lessac/low/en_US-lessac-low.onnx.json"` | Filename of the model config in the repository.                                                        |
+| `model.config_path`        | `string` | `""`                                               | Local path to the JSON voice config file. If empty, the config is downloaded from `model.config_repo`. |
+| `model.openjtalk_dict_dir` | `string` | `""`                                               | Path to the OpenJTalk dictionary directory for Japanese voices. If empty, libpiper auto-discovers it.  |
 
 ### Synthesis Parameters (`synthesis.*`)
 

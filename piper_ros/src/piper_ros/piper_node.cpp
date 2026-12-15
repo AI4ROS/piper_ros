@@ -64,6 +64,7 @@ PiperNode::PiperNode()
   this->declare_parameter<std::string>("model.config_repo", "");
   this->declare_parameter<std::string>("model.config_filename", "");
   this->declare_parameter<std::string>("model.config_path", "");
+  this->declare_parameter<std::string>("model.openjtalk_dict_dir", "");
 
   // Synthesis parameters
   this->declare_parameter<int>("synthesis.speaker_id", 0);
@@ -149,6 +150,7 @@ PiperNode::on_configure(const rclcpp_lifecycle::State &) {
   this->get_parameter("model.config_repo", model_config_repo);
   this->get_parameter("model.config_filename", model_config_filename);
   this->get_parameter("model.config_path", this->model_config_path_);
+  this->get_parameter("model.openjtalk_dict_dir", this->openjtalk_dict_path_);
 
   this->get_parameter("synthesis.speaker_id", this->speaker_id_);
   this->get_parameter("synthesis.noise_scale", this->noise_scale_);
@@ -218,6 +220,7 @@ rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn
 PiperNode::on_activate(const rclcpp_lifecycle::State &) {
 
   RCLCPP_INFO(get_logger(), "[%s] Activating...", this->get_name());
+  RCLCPP_INFO(get_logger(), "Using piper %s", piper_version());
   RCLCPP_INFO(get_logger(), "Loading voice from %s (config=%s)",
               this->model_path_.c_str(), this->model_config_path_.c_str());
 
@@ -226,9 +229,20 @@ PiperNode::on_activate(const rclcpp_lifecycle::State &) {
                                 ? nullptr
                                 : this->model_config_path_.c_str();
 
+  piper_create_options create_options;
+  piper_init_create_options(&create_options);
+  create_options.model_path = this->model_path_.c_str();
+  create_options.config_path = config_path;
+  create_options.espeak_data_path = this->espeak_data_path_.c_str();
+
+  // Japanese voices need the OpenJTalk dictionary; when empty, libpiper
+  // probes <data_dir>/openjtalk, <data_dir> and <model_dir>/openjtalk.
+  if (!this->openjtalk_dict_path_.empty()) {
+    create_options.openjtalk_dict_dir = this->openjtalk_dict_path_.c_str();
+  }
+
   try {
-    this->synth_ = piper_create(this->model_path_.c_str(), config_path,
-                                this->espeak_data_path_.c_str());
+    this->synth_ = piper_create_with_options(&create_options);
   } catch (const std::exception &e) {
     RCLCPP_ERROR(this->get_logger(), "Failed to create piper synthesizer: %s",
                  e.what());
@@ -473,6 +487,7 @@ void PiperNode::execute_callback(
   int sample_rate = 0;
   bool canceled = false;
   bool stopped = false;
+  bool have_sentence = false;
 
   try {
     int ret = piper_synthesize_start(this->synth_, text.c_str(), &options);
@@ -499,22 +514,31 @@ void PiperNode::execute_callback(
         throw std::runtime_error("Error during synthesis");
       }
 
+      // libpiper only fills the phoneme ids on the first chunk of each
+      // sentence. Non-streaming voices return one chunk per sentence, while
+      // split (streaming) voices return several chunks per sentence, so this
+      // is the only reliable sentence boundary in the C API.
+      const bool starts_sentence = chunk.num_phoneme_ids > 0;
+
       // Do not discard the chunk if piper_synthesize_next() returned
-      // PIPER_DONE. Some piper1-gpl versions still send data in the final
-      // chunk.
+      // PIPER_DONE: since piper 1.5.0 the final chunk can still carry audio.
       if (chunk.samples != nullptr && chunk.num_samples > 0) {
         sample_rate = chunk.sample_rate;
 
-        audio_buffer.insert(audio_buffer.end(), chunk.samples,
-                            chunk.samples + chunk.num_samples);
-
-        // Add silence between sentences, but never after the final chunk.
-        if (this->sentence_silence_seconds_ > 0.0f && !chunk.is_last &&
-            ret != PIPER_DONE) {
+        // Add silence before a new sentence, but never after the final one.
+        if (starts_sentence && have_sentence &&
+            this->sentence_silence_seconds_ > 0.0f) {
           const size_t silence_samples =
               static_cast<size_t>(this->sentence_silence_seconds_ *
                                   static_cast<float>(chunk.sample_rate));
           audio_buffer.insert(audio_buffer.end(), silence_samples, 0.0f);
+        }
+
+        audio_buffer.insert(audio_buffer.end(), chunk.samples,
+                            chunk.samples + chunk.num_samples);
+
+        if (starts_sentence) {
+          have_sentence = true;
         }
       }
 

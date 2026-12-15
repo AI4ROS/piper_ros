@@ -51,16 +51,12 @@ set(PIPER_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/piper-install)
 
 ExternalProject_Add(piper_external
   GIT_REPOSITORY https://github.com/OHF-Voice/piper1-gpl
-  GIT_TAG v1.8.0
+  GIT_TAG v1.9.1
   SOURCE_SUBDIR libpiper
+  # libpiper requires CMake >= 3.26, which older ROS 2 distros do not ship
   PATCH_COMMAND find <SOURCE_DIR> -name CMakeLists.txt -exec
     sed -i "s/cmake_minimum_required(VERSION 3\\.2[6-9])/cmake_minimum_required(VERSION 3.16)/" {} +
-  # Fix espeak-ng path length limit (N_PATH_HOME=160) that truncates filenames
-  # during phoneme compilation in deep build trees (espeak-ng/espeak-ng#2048).
-  # Use commit a06074c which raises the limit to PATH_MAX (espeak-ng PR #2220).
-  COMMAND sed -i
-    "s/212928b394a96e8fd2096616bfd54e17845c48f6/a06074c8fd80f2fd3632164dc01ebf1135395e11/"
-    <SOURCE_DIR>/libpiper/CMakeLists.txt
+  # Only build the shared library, not libpiper's CLI
   COMMAND sed -i
     "s|add_subdirectory(src/main)|# add_subdirectory(src/main) - removed|"
     <SOURCE_DIR>/libpiper/CMakeLists.txt

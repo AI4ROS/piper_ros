@@ -146,6 +146,8 @@ private:
   std::string model_config_path_;
   /** @brief Path to the espeak-ng data directory. */
   std::string espeak_data_path_;
+  /** @brief Path to the OpenJTalk dictionary directory (Japanese voices). */
+  std::string openjtalk_dict_path_;
 
   /** @brief Numerical speaker id for multi-speaker voices. */
   int speaker_id_;
