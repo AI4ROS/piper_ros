@@ -13,7 +13,7 @@ find_package(rclcpp_lifecycle REQUIRED)
 find_package(ament_index_cpp REQUIRED)
 find_package(audio_common_msgs REQUIRED)
 find_package(piper_vendor REQUIRED)
-find_package(piper_hfhub_vendor REQUIRED)
+find_package(huggingface_hub_cpp REQUIRED)
 
 include_directories(include)
 
@@ -27,14 +27,14 @@ target_link_libraries(piper_node
   rclcpp_action::rclcpp_action
   rclcpp_lifecycle::rclcpp_lifecycle
   ament_index_cpp::ament_index_cpp
-  piper_hfhub_vendor::hfhub
+  huggingface_hub_cpp::huggingface_hub_cpp
   piper_vendor::piper_lib
   ${audio_common_msgs_TARGETS}
 )
 
 # Export dependencies
 ament_export_dependencies(piper_vendor)
-ament_export_dependencies(piper_hfhub_vendor)
+ament_export_dependencies(huggingface_hub_cpp)
 
 # Use DT_RPATH instead of DT_RUNPATH so the ONNX Runtime selected by
 # piper_vendor (distro onnxruntime_vendor or its vendored fallback) is found
