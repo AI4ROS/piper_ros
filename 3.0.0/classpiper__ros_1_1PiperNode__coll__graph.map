@@ -1,0 +1,19 @@
+<map id="piper_ros::PiperNode" name="piper_ros::PiperNode">
+<area shape="rect" id="Node000001" title="ROS 2 Lifecycle Node for managing the Piper TTS system." alt="" coords="668,251,809,277"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="300,6,499,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="515,3,548,5,583,11,616,22,646,39,670,62,690,89,706,119,718,150,733,208,739,250,734,251,728,209,713,151,701,121,686,92,666,65,642,43,613,27,581,16,548,10,514,8"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="361,163,438,189"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="454,178,544,192,645,216,683,231,716,248,713,253,681,236,643,221,543,197,453,184"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="36,152,160,192"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="176,170,360,173,360,178,175,176"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="315,216,484,256"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="500,241,668,255,668,261,499,247"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,217,191,258"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="206,234,314,234,314,239,206,239"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="359,280,440,306"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="455,291,544,289,644,282,683,275,684,280,644,287,544,295,455,297"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="334,331,464,357"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="480,343,560,337,602,330,643,319,686,298,720,275,723,279,688,303,645,324,603,335,561,342,480,348"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="359,384,440,410"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="455,400,498,401,547,397,596,388,643,370,672,349,696,324,728,276,733,279,700,327,675,353,645,375,598,393,547,403,498,406,455,405"/>
+</map>
